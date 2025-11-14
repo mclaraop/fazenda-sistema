@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Editar Animal</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+  <div class="container mt-5">
+
+    <h2 class="mb-4">Editar Animal – ID {{ animal.id_usual }}</h2>
+
+    <form method="post" class="card p-4 shadow-sm">
+
+      <!-- SEXO -->
+      <div class="mb-3">
+        <label>Sexo</label>
+        <select name="sexo" class="form-select" required>
+          <option value="MACHO" {% if animal.sexo == 'MACHO' %}selected{% endif %}>Macho</option>
+          <option value="FÊMEA" {% if animal.sexo == 'FÊMEA' %}selected{% endif %}>Fêmea</option>
+        </select>
+      </div>
+
+      <!-- RAÇA -->
+      <div class="mb-3">
+        <label>Raça</label>
+        <input type="text" name="raca" class="form-control" value="{{ animal.raca }}">
+      </div>
+
+      <!-- FORNECEDOR -->
+      <div class="mb-3">
+        <label>Fornecedor</label>
+        <input type="text" name="fornecedor" class="form-control" value="{{ animal.fornecedor }}">
+      </div>
+
+      <!-- LOCALIDADE ATUAL -->
+      <div class="mb-3">
+        <label>Localidade Atual</label>
+        <input type="text" name="localidade_atual" class="form-control" value="{{ animal.localidade_atual }}">
+      </div>
+
+      <!-- FAZENDA ATUAL -->
+      <div class="mb-3">
+        <label>Fazenda Atual *</label>
+        <select name="fazenda_atual" class="form-select" required>
+          {% for f in fazendas %}
+            <option value="{{ f }}" {% if f == animal.fazenda_atual %}selected{% endif %}>{{ f }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <!-- DATA DE ENTRADA -->
+      <div class="mb-3">
+        <label>Data de Entrada *</label>
+        <input type="date" name="data_entrada" class="form-control" value="{{ animal.data_entrada }}">
+      </div>
+
+      <!-- PESO DE ENTRADA -->
+      <div class="mb-3">
+        <label>Peso de Entrada (kg) *</label>
+        <input type="number" step="0.01" name="peso_entrada" class="form-control" value="{{ animal.peso_entrada }}">
+      </div>
+
+      <!-- PENÚLTIMA PESAGEM -->
+      <hr>
+      <h5>Penúltima Pesagem</h5>
+
+      <div class="mb-3">
+        <label>Data</label>
+        <input type="date" name="penultima_pesagem_data" class="form-control" value="{{ animal.penultima_pesagem_data }}">
+      </div>
+
+      <div class="mb-3">
+        <label>Idade (dias)</label>
+        <input type="number" name="penultima_pesagem_idade" class="form-control" value="{{ animal.penultima_pesagem_idade }}">
+      </div>
+
+      <div class="mb-3">
+        <label>Peso (kg)</label>
+        <input type="number" step="0.01" name="penultima_pesagem_peso" class="form-control" value="{{ animal.penultima_pesagem_peso }}">
+      </div>
+
+      <!-- ÚLTIMA PESAGEM -->
+      <hr>
+      <h5>Última Pesagem</h5>
+
+      <div class="mb-3">
+        <label>Data</label>
+        <input type="date" name="ultima_pesagem_data" class="form-control" value="{{ animal.ultima_pesagem_data }}">
+      </div>
+
+      <div class="mb-3">
+        <label>Idade (dias)</label>
+        <input type="number" name="ultima_pesagem_idade" class="form-control" value="{{ animal.ultima_pesagem_idade }}">
+      </div>
+
+      <div class="mb-3">
+        <label>Peso (kg)</label>
+        <input type="number" step="0.01" name="ultima_pesagem_peso" class="form-control" value="{{ animal.ultima_pesagem_peso }}">
+      </div>
+
+      <!-- BOTÕES -->
+      <button type="submit" class="btn btn-success">Salvar Alterações</button>
+      <a href="{{ url_for('index') }}" class="btn btn-secondary">Cancelar</a>
+
+    </form>
+  </div>
+</body>
+</html>
